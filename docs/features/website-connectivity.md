@@ -7,7 +7,6 @@ Goal: Determine why a user cannot access a particular website
 
 #Checks
 - Internet available?
-- Is the website down for everyone?
 - Does DNS resolve correctly?
 - Can network reach the server?
 - Can a TCP connection be established?
@@ -19,7 +18,6 @@ Goal: Determine why a user cannot access a particular website
 
 #Possible Diagnoses
 - Internet connectivity issues
-- Server-side outage. Wait for website recovery
 - DNS failure
 - TLS error
 - Certificate errors e.g. expiration, hostname mismatch, untrusted user
