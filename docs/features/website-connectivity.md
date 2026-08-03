@@ -8,10 +8,8 @@ Goal: Determine why a user cannot access a particular website
 #Checks
 - Internet available?
 - Does DNS resolve correctly?
-- Can network reach the server?
 - Can a TCP connection be established?
-- Can an HTTPS connection be negotiated?
-- Is the certificate valid?
+- Can a TLS connection be established? + certificate check
 - What HTTP status code is returned?
 - Browser-specific issue?
 - Security software/proxy/VPN blocking?
