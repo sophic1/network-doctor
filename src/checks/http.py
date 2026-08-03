@@ -1,0 +1,27 @@
+#HTTP Check
+#Input: hostname
+#Output: Result object
+
+import http.client
+from models.diagnostic_result import Result
+
+class HTTPCheck:
+    def run(self,hostname):
+        conn = None
+        try:
+            conn = http.client.HTTPSConnection(hostname, port=443, timeout=3)
+            conn.request("GET", "/", headers={"Host": hostname})
+            response = conn.getresponse()
+
+            return Result("HTTP check", True, "HTTP request successful", str(response.status) + " " + response.reason)
+        except http.client.NotConnected:
+            return Result("HTTP check", False, "not connected")
+        except http.client.InvalidURL:
+            return Result("HTTP check", False, "invalid URL")
+        except http.client.CannotSendRequest:
+            return Result("HTTP check", False, "cannot send request")
+        except TimeoutError:
+            return Result("HTTP check", False, "timeout")
+        finally:
+            if conn is not None:
+                conn.close()
