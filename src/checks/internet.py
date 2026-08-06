@@ -3,7 +3,7 @@
 #Output: Result object
 
 import socket
-from models.diagnostic_result import Result
+from diagnostic_result import Result
 
 class InternetCheck:
     def run(self):

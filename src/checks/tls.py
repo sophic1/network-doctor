@@ -4,7 +4,7 @@
 
 import socket
 import ssl
-from models.diagnostic_result import Result
+from diagnostic_result import Result
 
 class TLSCheck:
     def run(self, ip_addresses, hostname):

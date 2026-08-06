@@ -11,8 +11,6 @@ Goal: Determine why a user cannot access a particular website
 - Can a TCP connection be established?
 - Can a TLS connection be established? + certificate check
 - What HTTP status code is returned?
-- Browser-specific issue?
-- Security software/proxy/VPN blocking?
 
 #Possible Diagnoses
 - Internet connectivity issues

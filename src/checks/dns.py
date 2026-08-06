@@ -3,7 +3,7 @@
 #Output: Result object + list of IP addresses
 
 import socket
-from models.diagnostic_result import Result
+from diagnostic_result import Result
 
 class DNSCheck:
     def run(self, url):

@@ -3,7 +3,7 @@
 #Output: Result object
 
 import socket
-from models.diagnostic_result import Result
+from diagnostic_result import Result
 
 class TCPCheck:
     def run(self, ip_addresses):
@@ -24,3 +24,4 @@ class TCPCheck:
             return Result("TCP check", False, "Failed to establish TCP connection on port 443")
         else:
             return Result("TCP check", True, "TCP connection successful on port 443", success_ip)
+

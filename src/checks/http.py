@@ -3,7 +3,7 @@
 #Output: Result object
 
 import http.client
-from models.diagnostic_result import Result
+from diagnostic_result import Result
 
 class HTTPCheck:
     def run(self,hostname):
