@@ -21,7 +21,7 @@ class TCPCheck:
                 failed_count += 1
 
         if failed_count == len(ip_addresses):
-            return Result("TCP check", False, "The website exists but your computer couldn't reach its server")
+            return Result("TCP", "TCP check", False, "The website exists but your computer couldn't reach its server")
         else:
-            return Result("TCP check", True, "Connected to the website", success_ip)
+            return Result("TCP", "TCP check", True, "Connected to the website", success_ip)
 

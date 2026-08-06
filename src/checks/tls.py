@@ -21,8 +21,8 @@ class TLSCheck:
                 pass
 
         if not success_ip:
-            return Result("TLS check", False, "A secure connection couldn't be established with your website")
+            return Result("TLS", "TLS check", False, "A secure connection couldn't be established with your website")
         else:
-            return Result("TLS check", True, "Secure connection established", success_ip)
+            return Result("TLS", "TLS check", True, "Secure connection established", success_ip)
 
 

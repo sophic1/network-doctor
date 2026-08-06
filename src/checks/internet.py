@@ -9,6 +9,6 @@ class InternetCheck:
     def run(self):
         try:
             socket.create_connection(("8.8.8.8", 53), timeout=3)
-            return Result("Internet check", True, "Connected to the Internet")
+            return Result("Internet", "Internet check", True, "Connected to the Internet")
         except OSError:
-            return Result("Internet check", False, "Your device doesn't appear to be connected to the Internet")
+            return Result("Internet", "Internet check", False, "Your device doesn't appear to be connected to the Internet")

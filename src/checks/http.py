@@ -13,15 +13,15 @@ class HTTPCheck:
             conn.request("GET", "/", headers={"Host": hostname})
             response = conn.getresponse()
 
-            return Result("HTTP check", True, "HTTP request successful", response.status)
+            return Result("HTTP", "HTTP check", True, "HTTP request successful", response.status)
         except http.client.NotConnected:
-            return Result("HTTP check", False, "not connected")
+            return Result("HTTP", "HTTP check", False, "not connected")
         except http.client.InvalidURL:
-            return Result("HTTP check", False, "invalid URL")
+            return Result("HTTP", "HTTP check", False, "invalid URL")
         except http.client.CannotSendRequest:
-            return Result("HTTP check", False, "cannot send request")
+            return Result("HTTP", "HTTP check", False, "cannot send request")
         except TimeoutError:
-            return Result("HTTP check", False, "timeout")
+            return Result("HTTP", "HTTP check", False, "timeout")
         finally:
             if conn is not None:
                 conn.close()

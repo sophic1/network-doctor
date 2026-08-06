@@ -9,10 +9,10 @@ class DNSCheck:
     def run(self, url):
         try:
             host_info = socket.gethostbyname_ex(url)
-            return Result("DNS check", True, "Website Address Found", host_info[2])
+            return Result("DNS", "DNS check", True, "Website Address Found", host_info[2])
 
         except socket.gaierror:
-            return Result("DNS check", False, "The website name couldn't be found. Check the spelling or try another DNS server")
+            return Result("DNS", "DNS check", False, "The website name couldn't be found. Check the spelling or try another DNS server")
 
 
             
