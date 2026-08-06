@@ -13,7 +13,7 @@ class HTTPCheck:
             conn.request("GET", "/", headers={"Host": hostname})
             response = conn.getresponse()
 
-            return Result("HTTP check", True, "HTTP request successful", str(response.status) + " " + response.reason)
+            return Result("HTTP check", True, "HTTP request successful", response.status)
         except http.client.NotConnected:
             return Result("HTTP check", False, "not connected")
         except http.client.InvalidURL:
@@ -25,3 +25,4 @@ class HTTPCheck:
         finally:
             if conn is not None:
                 conn.close()
+            
