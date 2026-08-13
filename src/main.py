@@ -1,9 +1,11 @@
 from runner import diagnose_website_connectivity
 from interpreter import interpret
+from utils.url_parser import extract_hostname
 import tkinter as tk
 
 def diagnose():
-    hostname = entry.get()
+    user_input = entry.get()
+    hostname = extract_hostname(user_input)
     results = diagnose_website_connectivity(hostname)
     report_text = interpret(results)
     report.delete("1.0", tk.END)
